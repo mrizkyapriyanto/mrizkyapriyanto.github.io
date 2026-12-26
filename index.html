@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio Muhamad Rizky Apriyanto</title>
+  <meta name="description" content="Portofolio Muhamad Rizky Apriyanto, mahasiswa Teknik Industri Untirta.">
+  <!-- Font: Instrument Serif (nama dan judul), Plus Jakarta Sans (isi) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Langit berbintang, diisi oleh script.js -->
+  <div id="langit" aria-hidden="true"></div>
+  <!--
+    HTML = kerangka halaman. Teks dan isinya ada di data.js.
+    data-teks="..." artinya: "isi elemen ini diambil dari data.js".
+  -->
+  <header class="atas">
+    <div class="wadah baris-atas">
+      <a class="merek" href="#beranda">Rizky Apriyanto</a>
+
+      <nav id="menu" class="menu" aria-label="Menu utama">
+        <a href="#beranda"    data-teks="menuBeranda">Beranda</a>
+        <a href="#tentang"    data-teks="menuTentang">Tentang</a>
+        <a href="#pengalaman" data-teks="menuPengalaman">Pengalaman</a>
+        <a href="#proyek"     data-teks="menuProyek">Proyek</a>
+        <a href="#sertifikat">Sertifikat</a>
+        <a href="#kontak"     data-teks="menuKontak">Kontak</a>
+      </nav>
+
+      <button id="tema" class="tombol-bahasa" type="button"></button>
+      <button id="bahasa" class="tombol-bahasa" type="button">EN</button>
+      <button id="hamburger" class="hamburger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tiap <section> adalah satu "halaman". Yang tampil hanya satu. -->
+  <main id="isi">
+    <section id="beranda" class="halaman">
+      <div class="wadah hero">
+        <div>
+          <h1>Muhamad <span>Rizky Apriyanto</span></h1>
+          <p class="pengantar"><strong data-teks="jurusan"></strong><br>Universitas Sultan Ageng Tirtayasa</p>
+          <div class="aksi">
+            <a class="tombol utama unduh" data-teks="unduhCv" href="cv.pdf" target="_blank" rel="noopener"></a>
+            <a class="tombol" data-teks="hubungi" href="#kontak"></a>
+          </div>
+        </div>
+        <!-- Kartu foto bolak-balik: tap untuk ganti sisi. Bintang menempel di tiap sisi, jadi ikut berputar -->
+        <div class="panggung-foto">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <linearGradient id="perak" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8d96a3"/>
+              <stop offset=".6" stop-color="#eef1f5"/><stop offset="1" stop-color="#737c89"/>
+            </linearGradient>
+          </svg>
+          <button type="button" id="balik-foto" class="balik" aria-pressed="false">
+            <span class="putar">
+              <span class="sisi">
+                <span class="foto" id="foto"></span>
+                <svg class="bintang-cincin" viewBox="0 0 200 200" aria-hidden="true">
+                  <path class="cincin-belakang" d="M2 100A98 30 0 0 1 198 100" transform="rotate(-24 100 100)"/>
+                  <path class="inti" d="M100 4C103 66 118 92 186 100C118 108 103 134 100 196C97 134 82 108 14 100C82 92 97 66 100 4Z"/>
+                  <path class="cincin-depan" d="M198 100A98 30 0 0 1 2 100" transform="rotate(-24 100 100)"/>
+                </svg>
+              </span>
+              <span class="sisi belakang">
+                <span class="foto" id="foto-balik"></span>
+                <svg class="bintang-cincin" viewBox="0 0 200 200" aria-hidden="true">
+                  <path class="cincin-belakang" d="M2 100A98 30 0 0 1 198 100" transform="rotate(-24 100 100)"/>
+                  <path class="inti" d="M100 4C103 66 118 92 186 100C118 108 103 134 100 196C97 134 82 108 14 100C82 92 97 66 100 4Z"/>
+                  <path class="cincin-depan" d="M198 100A98 30 0 0 1 2 100" transform="rotate(-24 100 100)"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <ul class="wadah angka" id="angka"></ul>
+      <!-- Ikon software yang berjalan ke samping -->
+      <div class="jalan"><ul id="jalan"></ul></div>
+    </section>
+
+    <div class="batas" aria-hidden="true">
+      <svg class="garis-orbit" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 70Q500 0 1000 70"/></svg>
+      <svg class="puncak" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+    </div>
+
+    <section id="tentang" class="halaman">
+      <div class="wadah">
+        <h2 data-teks="judulTentang"></h2>
+        <div class="profil">
+          <!-- ID card gantung: tarik untuk berayun, tap untuk dibalik -->
+          <div class="gantung">
+            <!-- Tali digambar efek.js: bisa melengkung dan melintir -->
+            <svg class="tali" id="tali" aria-hidden="true">
+              <defs>
+                <pattern id="anyam" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="4" height="4" fill="#17181c"/><rect width="2" height="4" fill="#24262c"/>
+                </pattern>
+                <linearGradient id="pudar" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="50">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>
+                </linearGradient>
+                <mask id="topeng" maskUnits="userSpaceOnUse" x="-300" y="-60" width="900" height="600">
+                  <rect x="-300" y="-60" width="900" height="600" fill="url(#pudar)"/>
+                </mask>
+              </defs>
+              <g mask="url(#topeng)">
+                <path id="tali-bentuk" fill="url(#anyam)" stroke="#5b636f" stroke-width="1.2"/>
+                <path id="tali-jahit" fill="none" stroke="#7d8592" stroke-width=".8" stroke-dasharray="4 3"/>
+              </g>
+            </svg>
+            <div class="ayun" id="ayun">
+              <div class="pengait" id="pengait" aria-hidden="true">
+                <svg viewBox="0 0 40 62" width="40" height="62">
+                  <defs><linearGradient id="besi" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fbfcfd"/><stop offset=".4" stop-color="#78818e"/>
+                    <stop offset=".65" stop-color="#e3e7ec"/><stop offset="1" stop-color="#525a66"/>
+                  </linearGradient></defs>
+                  <rect x="5" y="0" width="30" height="13" rx="2.5" fill="url(#besi)"/>
+                  <circle cx="11" cy="6.5" r="1.6" fill="#3d434c"/><circle cx="29" cy="6.5" r="1.6" fill="#3d434c"/>
+                  <rect x="16" y="12" width="8" height="9" rx="2" fill="url(#besi)"/>
+                  <path d="M20 20C11 24 12 37 20 39C27 40 30 33 27 28" fill="none" stroke="url(#besi)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M26 27L21 22" fill="none" stroke="url(#besi)" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- cincin miring seperti mata rantai: sisi kiri lewat di depan kartu,
+                       sisi kanan hilang di balik kartu dan hanya terlihat di dalam lubang -->
+                  <clipPath id="masuk-lubang">
+                    <path d="M0 0H40V40H23.7L15.5 55.5H0Z"/>
+                    <rect x="1" y="48" width="38" height="7.5"/>
+                  </clipPath>
+                  <g clip-path="url(#masuk-lubang)">
+                    <ellipse cx="20" cy="47" rx="7.5" ry="13" transform="rotate(28 20 47)" fill="none" stroke="url(#besi)" stroke-width="3.6"/>
+                  </g>
+                </svg>
+              </div>
+              <button type="button" id="kartu-id" class="balik kartu-id" aria-pressed="false">
+                <span class="putar">
+                  <span class="sisi">
+                    <span class="foto" id="foto-tentang"></span>
+                    <span class="id-nama">Muhamad Rizky Apriyanto</span>
+                    <span class="id-jurusan">Industrial<br>Engineering</span>
+                    <span class="id-angka">546</span>
+                    <span class="lubang"></span><span class="silau"></span>
+                  </span>
+                  <span class="sisi belakang">
+                    <svg class="logo-id" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+                    <span class="kalimat-id" id="kalimat-id"></span>
+                    <span class="email-id" id="email-id"></span>
+                    <span class="lubang"></span><span class="silau"></span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <p class="paragraf" data-teks="bio"></p>
+        </div>
+        <!-- Kiri: software. Kanan: soft skill. -->
+        <div class="dua-kolom">
+          <div>
+            <h3 data-teks="judulSkill"></h3>
+            <ul class="alat-grid" id="daftar-skill"></ul>
+          </div>
+          <div>
+            <h3>Soft skill</h3>
+            <ul class="soft" id="daftar-soft"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="batas" aria-hidden="true">
+      <svg class="garis-orbit" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 70Q500 0 1000 70"/></svg>
+      <svg class="puncak" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+    </div>
+
+    <section id="pengalaman" class="halaman">
+      <div class="wadah">
+        <h2 data-teks="judulPengalaman"></h2>
+        <div id="saring" class="saring"></div>
+        <div id="daftar-pengalaman"></div>
+      </div>
+    </section>
+
+    <div class="batas hujan" aria-hidden="true">
+      <svg class="garis-orbit" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 70Q500 0 1000 70"/></svg>
+      <svg class="puncak" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg><i style="left:14%;animation-delay:0.0s"></i><i style="left:27%;animation-delay:1.3s"></i><i style="left:41%;animation-delay:0.5s"></i><i style="left:55%;animation-delay:2.1s"></i><i style="left:68%;animation-delay:0.9s"></i><i style="left:79%;animation-delay:1.7s"></i><i style="left:91%;animation-delay:0.2s"></i><i style="left:99%;animation-delay:2.5s"></i>
+    </div>
+
+    <section id="proyek" class="halaman">
+      <div class="wadah">
+        <h2 data-teks="judulProyek"></h2>
+        <ul class="melayang" id="daftar-proyek"></ul>
+      </div>
+    </section>
+
+    <div class="batas" aria-hidden="true">
+      <svg class="garis-orbit" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 70Q500 0 1000 70"/></svg>
+      <svg class="puncak" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+    </div>
+
+    <!-- Sertifikat: layarnya "menempel", kartunya naik mengikuti scroll (diisi sertifikat.js) -->
+    <section id="sertifikat" class="halaman">
+      <div class="layar-sertifikat" id="layar-sertifikat">
+        <canvas id="bintang-sertifikat" aria-hidden="true"></canvas>
+        <div class="tengah-sertifikat">
+          <h2 id="judul-sertifikat">Sertifikat</h2>
+        </div>
+        <div id="kartu-sertifikat"></div>
+      </div>
+    </section>
+
+    <div class="batas" aria-hidden="true">
+      <svg class="garis-orbit" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 70Q500 0 1000 70"/></svg>
+      <svg class="puncak" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z"/></svg>
+    </div>
+
+    <section id="kontak" class="halaman">
+      <div class="wadah">
+        <h2 data-teks="ajakan"></h2>
+        <p class="paragraf" data-teks="ajakanIsi"></p>
+        <ul class="grid" id="daftar-kontak"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wadah">© <span id="tahun"></span> Muhamad Rizky Apriyanto</footer>
+
+  <!-- Jendela untuk foto yang diperbesar -->
+  <dialog id="besar">
+    <figure><div id="besar-isi"></div><figcaption id="besar-ket"></figcaption></figure>
+    <button type="button" class="tombol" data-teks="tutup"></button>
+  </dialog>
+
+  <!-- Jendela detail: kartu yang "maju ke depan" -->
+  <dialog id="detail">
+    <div id="detail-isi"></div>
+    <button type="button" class="tombol" data-teks="tutup"></button>
+  </dialog>
+
+  <!-- Urutan penting: data dulu, baru script yang memakainya -->
+  <button type="button" id="ke-atas" class="ke-atas" hidden aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="efek.js"></script>
+  <script src="sertifikat.js"></script>
+</body>
+</html>
