@@ -288,7 +288,7 @@ const TEKS = {
     fotoKe: "Foto", dari: "dari", sebelum: "Foto sebelumnya", sesudah: "Foto berikutnya", tutup: "Tutup", judulProyek: "Proyek", judulCv: "Curriculum vitae",
     cvKosong: "CV belum diunggah.", emailKosong: "[ISI di data.js]", gambarKosong: "Gambar proyek",
     fotoKosong: "Foto kamu",
-    ajakan: "Tertarik bekerja sama? Hubungi saya", ajakanIsi: "Saya terbuka untuk peluang magang dan kolaborasi.",
+    ajakan: "Tertarik bekerja sama? Hubungi saya", ajakanIsi: "Saya terbuka untuk magang, kolaborasi, dan belajar hal baru.",
     kalimatId: "Peluang baru menuju pengalaman yang lebih baik"
   },
   en: {
