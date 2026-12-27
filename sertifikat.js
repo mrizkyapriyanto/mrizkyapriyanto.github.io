@@ -18,6 +18,7 @@
     en: { menu: "Certificates", judul: "Certificates", nama: "Certificate", tempat: "Certificate slot" }
   };
   let daftar = [], kartu = [], jalur = null, menunggu = false;
+  let halus = scrollY, waktuLalu = 0;      // "halus" = posisi scroll yang mengejar pelan-pelan
   const sempit = () => innerWidth < 760;
   const bahasaKini = () => (document.documentElement.lang === "en" ? "en" : "id");
 
@@ -91,23 +92,37 @@
     gerakkan();
   }
 
-  function gerakkan() {
-    menunggu = false;
+  function gerakkan(waktu) {
+    if (waktu) menunggu = false;                               // "waktu" hanya ada kalau dipanggil per frame
     if (!jalur) return;
-    const maju = Math.max(0, Math.min(jalur.panjang, -bagian.getBoundingClientRect().top));
+    /* Kartu dan bintang tidak loncat mengikuti scroll, tapi menyusul dengan lembut */
+    const lewat = waktu && waktuLalu ? Math.min(waktu - waktuLalu, 50) : 16;
+    waktuLalu = waktu || 0;
+    halus += (scrollY - halus) * (1 - Math.exp(-lewat / 120));       // angka 120: makin besar, makin lembut
+    if (kurangiGerak || Math.abs(scrollY - halus) < 0.4 || Math.abs(scrollY - halus) > innerHeight * 1.5) halus = scrollY;
+    const atasBagian = bagian.getBoundingClientRect().top + scrollY;
+    const maju = Math.max(0, Math.min(jalur.panjang, halus - atasBagian));
     kartu.forEach((k, i) => {
       const kiri = i % 2 === 0;
       const y = jalur.awal + i * jalur.jarak - maju;
-      const miring = (kiri ? 1 : -1) * (sempit() ? 3 : 6);      // kiri miring ke kanan, kanan miring ke kiri
+      const sudut = sempit() ? 5 : innerWidth < 940 ? 8 : 11;    // besar kemiringan (derajat)
+      const miring = (kiri ? 1 : -1) * sudut;                  // kiri miring ke kanan, kanan miring ke kiri
       k.style.transform = `translateY(${y}px) rotate(${miring}deg)`;
     });
     gambarBintang();
+    if (halus !== scrollY) minta();                            // belum sampai: lanjut di frame berikutnya
+    else waktuLalu = 0;
+  }
+  function minta() {
+    if (menunggu) return;
+    menunggu = true;
+    requestAnimationFrame(gerakkan);
   }
 
   /* Bintang berekor. Posisinya dihitung dari posisi scroll, jadi diam kalau scroll berhenti */
-  const bintang = Array.from({ length: 90 }, () => ({
+  const bintang = Array.from({ length: 180 }, () => ({
     x: Math.random(), y: Math.random(), laju: 0.25 + Math.random() * 1.1,
-    ekor: Math.random() < 0.65 ? 24 + Math.random() * 110 : 1.5, terang: 0.15 + Math.random() * 0.6
+    ekor: Math.random() < 0.6 ? 20 + Math.random() * 110 : 1.5, terang: 0.12 + Math.random() * 0.55
   }));
   function gambarBintang() {
     const w = langit.clientWidth, h = langit.clientHeight;
@@ -117,7 +132,7 @@
     const warna = getComputedStyle(document.documentElement).getPropertyValue("--teks").trim();
     const putaran = h + 140;
     bintang.forEach((b) => {
-      const y = (((b.y * putaran - scrollY * b.laju) % putaran) + putaran) % putaran - 70;
+      const y = (((b.y * putaran - halus * b.laju) % putaran) + putaran) % putaran - 70;
       const x = b.x * w;
       const ekor = g.createLinearGradient(0, y, 0, y + b.ekor);
       ekor.addColorStop(0, warna);
@@ -132,9 +147,8 @@
 
   addEventListener("scroll", () => {
     const k = bagian.getBoundingClientRect();
-    if (menunggu || k.bottom < 0 || k.top > innerHeight) return;
-    menunggu = true;
-    requestAnimationFrame(gerakkan);
+    if (k.bottom < 0 || k.top > innerHeight) { halus = scrollY; return; }
+    minta();
   }, { passive: true });
   addEventListener("resize", ukur);
   /* Ganti bahasa atau tema: tulis ulang */

@@ -5,7 +5,7 @@
 
 /* ---------- 1. ID card dan talinya ----------
    "pegas" = sesuatu yang selalu ingin kembali ke posisi semula. */
-const PANJANG_TALI = 130;
+const PANJANG_TALI = 105;
 const kartuTarik = { x: 0, y: 0, vx: 0, vy: 0, sudut: 0, laju: 0 };
 const tengahTali = { x: 0, y: PANJANG_TALI / 2, vx: 0, vy: 0 };
 let kursorKartu = 0;

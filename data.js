@@ -42,7 +42,9 @@ const SOFT_SKILL = [
   "Critical Thinking",
   "Leadership",
   "Continuous Learning",
-  "Flexibility"
+  "Time Management",
+  "Attention to Detail",
+  "Public Speaking"
 ];
 
 /* 5. Pengalaman. Satu blok { ... } = satu baris.
@@ -319,4 +321,52 @@ const SERTIFIKAT = [
   { id: "Peserta, Latihan Keterampilan Manajemen Mahasiswa (LKMM) Tingkat Dasar 2026", en: "Participant, Student Management Skills Training (LKMM) Basic Level 2026" },
   { id: "Peserta, Latihan Keterampilan Manajemen Mahasiswa (LKMM) Pra-Dasar 2025", en: "Participant, Student Management Skills Training (LKMM) Pre-Basic Level 2025" },
   { id: "Peserta, Banten Energy Transition Festival (BETF) 2026", en: "Participant, Banten Energy Transition Festival (BETF) 2026" }
+];
+
+/* 8. Highlight (ID card gantung). Satu blok { ... } = satu kartu, urutannya sesuai di sini.
+   Foto: buat folder "highlight", isi highlight-1.jpg, highlight-2.jpg, dan seterusnya (posisi tegak).
+   Kalau peran / waktu / ket masih "" (kosong), bagian itu tidak ditampilkan. */
+const HIGHLIGHT = [
+  {
+    judul: { id: "Praktikum Gambar Teknik", en: "Engineering Drawing Lab" },
+    peran: { id: "", en: "" },
+    waktu: { id: "Oktober - November 2025", en: "October - November 2025" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-1.jpg"
+  },
+  {
+    judul: { id: "Praktikum Proses Manufaktur", en: "Manufacturing Process Lab" },
+    peran: { id: "", en: "" },
+    waktu: { id: "Mei 2026", en: "May 2026" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-2.jpg"
+  },
+  {
+    judul: { id: "Praktikum Ergonomi", en: "Ergonomics Lab" },
+    peran: { id: "", en: "" },
+    waktu: { id: "", en: "" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-3.jpg"
+  },
+  {
+    judul: { id: "Tutorial Statistika 1", en: "Statistics 1 Tutorial" },
+    peran: { id: "", en: "" },
+    waktu: { id: "", en: "" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-4.jpg"
+  },
+  {
+    judul: { id: "Kepanitiaan", en: "Event Committees" },
+    peran: { id: "", en: "" },
+    waktu: { id: "", en: "" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-5.jpg"
+  },
+  {
+    judul: { id: "Kegiatan Lainnya", en: "Other Activities" },
+    peran: { id: "", en: "" },
+    waktu: { id: "", en: "" },
+    ket:   { id: "", en: "" },
+    foto: "highlight/highlight-6.jpg"
+  }
 ];

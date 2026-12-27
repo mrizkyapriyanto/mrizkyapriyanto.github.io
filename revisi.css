@@ -1,0 +1,122 @@
+/* =========================================================
+   REVISI.CSS
+   Dipasang SETELAH style.css, jadi aturan di sini yang menang.
+   Isi: 1) ikon software  2) tali ID card  3) tombol Lihat semua
+        4) judul sertifikat  5) halaman Highlight
+   ========================================================= */
+
+/* --- 1. Ikon Software di halaman Tentang: warna asli. (Ikon berjalan di Beranda tetap abu) --- */
+.alat .logo img { filter: none; }
+
+/* --- 2. Tali ID card lebih pendek. Angkanya harus sama dengan PANJANG_TALI di efek.js --- */
+.ayun { margin-top: 105px; }
+
+/* --- 3. Tombol "Lihat semua" di bawah Pengalaman --- */
+.lihat-semua { display: block; margin: 28px auto 0; cursor: pointer; font-family: inherit; color: var(--teks); background: none; }
+
+/* --- 4. Judul di tengah halaman Sertifikat: tanpa kotak --- */
+.tengah-sertifikat { border: 0; background: none; }
+@media (min-width: 760px) and (max-width: 939px) { .tengah-sertifikat h2 { font-size: 1.7rem; } }
+
+/* --- 5. Highlight: ID card gantung di langit rasi bintang --- */
+#highlight { background: linear-gradient(var(--latar), var(--langit-dalam) 16%, var(--langit-dalam) 86%, var(--latar)); overflow: hidden; }
+:root { --langit-dalam: #030405; --kabut: rgb(196 204 216 / .09); }
+:root[data-tema="terang"] { --langit-dalam: #e4e7ed; --kabut: rgb(255 255 255 / .85); }
+#highlight::before { content: ""; position: absolute; inset: 0; pointer-events: none;           /* kabut perak tipis */
+  background: radial-gradient(60% 38% at 30% 42%, var(--kabut), transparent 70%),
+              radial-gradient(55% 34% at 74% 66%, var(--kabut), transparent 70%); }
+.hl-debu { position: absolute; border-radius: 50%; background: var(--teks); pointer-events: none; animation: hl-kelip 4s ease-in-out infinite; }
+@keyframes hl-kelip { 0%, 100% { opacity: .12; } 50% { opacity: .6; } }
+#highlight > .wadah { position: relative; }
+
+.hl-kepala { display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.hl-kepala h2 { margin: 0; }
+.hl-ulang { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 12px; font-weight: 700; color: var(--perak);
+            background: none; border: 1px solid var(--garis); border-radius: 99px; padding: 7px 14px; cursor: pointer;
+            transition: opacity .25s ease-out, color .25s, border-color .25s, visibility .25s; }
+.hl-ulang svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hl-ulang:hover { color: var(--teks); border-color: var(--teks); }
+.hl-ulang.sembunyi { opacity: 0; visibility: hidden; }          /* tempatnya tetap ada, jadi judul tidak bergeser */
+
+.hl-papan { position: relative; }
+.hl-garis { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hl-garis line { stroke: var(--perak); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+                 transition: stroke-dashoffset .5s ease-out, opacity .15s; }
+.hl-garis line.tergambar { stroke-dashoffset: 0; opacity: .7; }
+.hl-baris { display: flex; justify-content: center; align-items: flex-start; gap: clamp(12px, 2.4vw, 30px); margin-bottom: 8px; }
+.hl-butir { flex: 0 1 clamp(132px, 20vh, 176px);      /* ikut tinggi layar, supaya 2 baris muat di laptop */ min-width: 0; padding-top: var(--turun, 0px); }
+
+.hl-kartu { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: var(--teks); cursor: pointer;
+            position: relative; transition: opacity .25s; }
+.hl-gantung { display: block; transform-origin: 50% 12px; animation: hl-ayun 4.6s ease-in-out var(--fase, 0s) infinite alternate; --sudut: 2.6deg; }
+.hl-kartu.menyala .hl-gantung { --sudut: .9deg; }
+@keyframes hl-ayun { from { rotate: calc(var(--sudut) * -1); } to { rotate: var(--sudut); } }
+
+.hl-bintang { display: block; width: 24px; height: 24px; margin: 0 auto; position: relative; z-index: 2; fill: var(--garis); transition: fill .25s, filter .25s, scale .25s var(--pegas); }
+.menyala .hl-bintang { fill: var(--teks); filter: drop-shadow(0 0 7px color-mix(in srgb, var(--teks) 80%, transparent)); scale: 1.15; }
+.hl-tali { display: block; width: 2px; height: 34px; margin: -4px auto 0; background: linear-gradient(var(--perak), var(--garis)); }
+
+.hl-angkat { display: block; position: relative; transition: translate .3s var(--pegas); }
+.hl-jepit { display: block; width: 26px; height: 12px; margin: 0 auto -6px; position: relative; z-index: 1;
+            border-radius: 3px; background: linear-gradient(#e9ebef, #8b929e); }
+.hl-muka { display: flex; flex-direction: column; aspect-ratio: 5 / 7; border-radius: 12px; overflow: hidden; padding: 16px 8px 10px;
+           background: #15171b; color: #f2f4f7; border: 1px solid #4a515c; box-shadow: 0 16px 30px rgb(0 0 0 / .45);
+           filter: brightness(.3) grayscale(1); transition: filter .45s ease-out, border-color .25s; }
+.menyala .hl-muka { filter: none; }
+.hl-foto { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; border-radius: 7px; background: #0b0c0f; }
+.hl-foto img { width: 100%; height: 100%; object-fit: cover; }
+.hl-foto svg { width: 34%; fill: #9aa1ad; }
+.hl-judul { display: block; margin-top: 9px; text-align: center; font: italic 400 clamp(1rem, 1.6vw, 1.15rem)/1.2 var(--judul); }
+.hl-waktu { display: block; margin-top: 3px; text-align: center; font-size: 11px; color: #9aa1ad; }
+
+.hl-kartu.menyala:hover .hl-gantung, .hl-kartu.menyala:focus-visible .hl-gantung { animation-play-state: paused; }
+.hl-kartu.menyala:hover .hl-angkat, .hl-kartu.menyala:focus-visible .hl-angkat { translate: 0 -10px; }
+.hl-kartu:hover .hl-muka, .hl-kartu:focus-visible .hl-muka { border-color: #e9ebef; }
+.hl-kartu:focus-visible { outline: 2px solid var(--teks); outline-offset: 6px; border-radius: 12px; }
+.hl-papan:has(.hl-kartu.menyala:hover, .hl-kartu.menyala:focus-visible) .hl-kartu:not(:hover, :focus-visible) { opacity: .5; }
+
+/* Saat kena bintang: kartu bergoyang dan ada percikan */
+.hl-kartu.kena .hl-angkat { animation: hl-goyang .6s ease-out; }
+@keyframes hl-goyang { 0% { rotate: 0deg; scale: 1; } 20% { rotate: 7deg; scale: 1.05; } 45% { rotate: -5deg; } 70% { rotate: 2.5deg; } 100% { rotate: 0deg; scale: 1; } }
+.hl-meteor { position: fixed; left: 0; top: 0; width: 110px; height: 2px; border-radius: 2px; pointer-events: none; z-index: 9;
+             transform-origin: 100% 50%; background: linear-gradient(to right, transparent, var(--teks)); }
+.hl-meteor::after { content: ""; position: absolute; right: -3px; top: -3px; width: 8px; height: 8px; border-radius: 50%;
+                    background: var(--teks); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--teks) 60%, transparent); }
+.hl-percik { position: fixed; width: 14px; height: 2px; margin: -1px 0 0; border-radius: 2px; background: var(--teks); pointer-events: none; z-index: 9; transform-origin: 0 50%; }
+
+/* Isi jendela detail: foto di kiri, cerita di kanan */
+.hl-detail { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 14px; }
+.hl-detail .hl-muka { filter: none; box-shadow: none; }
+.hl-detail .hl-judul { font-size: 1.4rem; }
+#detail .hl-detail h4 { margin-top: 0; }
+.hl-detail .info { margin: 0 0 6px; }
+
+/* HP: 2 kartu per baris. Detail: foto di atas, cerita di bawah */
+@media (max-width: 759px) {
+  .hl-papan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; justify-items: center; align-items: start; }
+  .hl-baris { display: contents; }
+  .hl-butir { width: 100%; max-width: 176px; }
+  .hl-butir.sendiri { grid-column: 1 / -1; width: calc(50% - 7px); }
+  .hl-detail { grid-template-columns: 1fr; justify-items: center; }
+  .hl-detail > .hl-muka { width: min(220px, 100%); }
+  .hl-detail > div { justify-self: stretch; }
+}
+
+/* Kurangi gerakan: kartu langsung menyala, tanpa ayunan dan bintang jatuh */
+@media (prefers-reduced-motion: reduce) {
+  .hl-debu, .hl-gantung, .hl-kartu.kena .hl-angkat { animation: none; }
+  .hl-muka, .hl-angkat, .hl-bintang, .hl-garis line { transition: none; }
+  .hl-kartu.menyala:hover .hl-angkat, .hl-kartu.menyala:focus-visible .hl-angkat { translate: none; }
+}
+
+/* Cegah halaman bisa digeser ke samping di layar ukuran tablet (cincin bintang di Beranda) */
+#beranda { overflow-x: clip; }
+
+/* Bingkai perak untuk kartu foto Beranda */
+.panggung-foto .foto { box-shadow: 0 0 0 1.5px rgb(201 208 218 / .6), 0 0 38px rgb(201 208 218 / .2), 0 24px 50px rgb(0 0 0 / .45); }
+.panggung-foto .foto::after { content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none;
+  border: 1px solid rgb(233 235 239 / .32); border-radius: 10px; }
+
+/* Tulisan di ID card lebih jelas di atas foto berlatar terang */
+.kartu-id .foto::after { background: linear-gradient(rgb(0 0 0 / .85), transparent 30%, transparent 62%, rgb(0 0 0 / .88)); }
+.kartu-id .sisi { text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
