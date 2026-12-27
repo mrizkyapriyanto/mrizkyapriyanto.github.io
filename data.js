@@ -304,7 +304,7 @@ const TEKS = {
     fotoKe: "Photo", dari: "of", sebelum: "Previous photo", sesudah: "Next photo", tutup: "Close", judulProyek: "Projects", judulCv: "Curriculum vitae",
     cvKosong: "The CV has not been uploaded yet.", emailKosong: "[FILL IN in data.js]", gambarKosong: "Project image",
     fotoKosong: "Your photo",
-    ajakan: "Interested in working together? Contact me", ajakanIsi: "I am open to internships and collaboration.",
+    ajakan: "Interested in working together? Contact me", ajakanIsi: "I am open to internships, collaboration, and learning new things.",
     kalimatId: "New opportunities toward better experiences"
   }
 };
