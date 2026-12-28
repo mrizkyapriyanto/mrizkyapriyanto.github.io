@@ -327,46 +327,45 @@ const SERTIFIKAT = [
    Foto: buat folder "highlight", isi highlight-1.jpg, highlight-2.jpg, dan seterusnya (posisi tegak).
    Kalau peran / waktu / ket masih "" (kosong), bagian itu tidak ditampilkan. */
 const HIGHLIGHT = [
-  {
-    judul: { id: "Praktikum Gambar Teknik", en: "Engineering Drawing Lab" },
-    peran: { id: "", en: "" },
-    waktu: { id: "Oktober - November 2025", en: "October - November 2025" },
-    ket:   { id: "", en: "" },
-    foto: "highlight/highlight-1.jpg"
+ {
+    judul: { id: "Jalur kepemimpinan", en: "Leadership path" },
+    peran: { id: "Ketua OSIS, lalu peserta pembinaan kader", en: "Student council president, then cadre training participant" },
+    waktu: { id: "2023 - 2026", en: "2023 - 2026" },
+    ket:   {
+      id: "Menjabat Ketua OSIS SMK Darus Syifa Cilegon (November 2023 - Desember 2024), lalu belajar lagi dari dasar lewat pembinaan kader HMTI (Gathering dan Trainee Program) serta rangkaian LKMM hingga pelatihan pemandu (PPLKMM). Dari memimpin, saya belajar memandu.",
+      en: "Served as student council (OSIS) president at SMK Darus Syifa Cilegon (November 2023 - December 2024), then started again from the basics through HMTI cadre development (Gathering and Trainee Program) and the LKMM series up to facilitator training (PPLKMM). From leading, I learned to guide others."
+    },
+    foto: "highlight/highlight-1.jpg",
+    posisi: "20%"
   },
   {
-    judul: { id: "Praktikum Proses Manufaktur", en: "Manufacturing Process Lab" },
-    peran: { id: "", en: "" },
-    waktu: { id: "Mei 2026", en: "May 2026" },
-    ket:   { id: "", en: "" },
+    judul: { id: "Gagasan untuk lingkungan dan energi", en: "Ideas for environment and energy" },
+    peran: { id: "CTO tim lomba, ketua tim PKM-GFT, dan penulis esai", en: "Competition team CTO, PKM-GFT team leader, and essay writer" },
+    waktu: { id: "2026", en: "2026" },
+    ket:   {
+      id: "Tiga karya bertema lingkungan dan energi: AERIS (semifinalis DEFINE, sebagai CTO), Urban Mycelium (PKM-GFT, sebagai ketua tim, lolos seleksi tingkat universitas), dan esai biomassa untuk BETF 2026. Ketiganya berangkat dari minat yang sama pada solusi ramah lingkungan.",
+      en: "Three works on environment and energy: AERIS (DEFINE semifinalist, as CTO), Urban Mycelium (PKM-GFT, as team leader, passed the university-level selection), and a biomass essay for BETF 2026. All three come from the same interest in environmentally friendly solutions."
+    },
     foto: "highlight/highlight-2.jpg"
   },
   {
-    judul: { id: "Praktikum Ergonomi", en: "Ergonomics Lab" },
-    peran: { id: "", en: "" },
-    waktu: { id: "", en: "" },
-    ket:   { id: "", en: "" },
+    judul: { id: "Dari ide ke benda nyata", en: "From idea to real object" },
+    peran: { id: "Praktikan Proses Manufaktur dan perancang produk dalam kelompok", en: "Manufacturing Process lab student and product designer in a group" },
+    waktu: { id: "Feb - Mei 2026", en: "Feb - May 2026" },
+    ket:   {
+      id: "BoldeskHolder, dudukan HP multifungsi, dirancang di AutoCAD lalu dibuat dengan CNC router dan 3D printer. Saya belajar bahwa mewujudkan desain menjadi produk butuh kerja sama tim, komunikasi yang jelas, dan ketelitian mengukur sebelum membuat. Di expo, kami juga belajar menjelaskan alur pembuatan dan bahannya secara sederhana kepada pengunjung dari berbagai latar belakang.",
+      en: "BoldeskHolder, a multifunction phone stand, was designed in AutoCAD and made with a CNC router and a 3D printer. I learned that turning a design into a product takes teamwork, clear communication, and careful measurement before making anything. At the expo, we also learned to explain the process and materials simply to visitors from different backgrounds."
+    },
     foto: "highlight/highlight-3.jpg"
   },
   {
-    judul: { id: "Tutorial Statistika 1", en: "Statistics 1 Tutorial" },
-    peran: { id: "", en: "" },
-    waktu: { id: "", en: "" },
-    ket:   { id: "", en: "" },
+    judul: { id: "Keselamatan kerja dan ergonomi", en: "Work safety and ergonomics" },
+    peran: { id: "Praktikan Ergonomi dan peserta Ergoclub", en: "Ergonomics lab student and Ergoclub participant" },
+    waktu: { id: "2026", en: "2026" },
+    ket:   {
+      id: "Belajar mengukur beban kerja dan lingkungan kerja fisik, lalu bersama kelompok merancang ulang stasiun kerja perakitan di CATIA, dengan skor RULA pada simulasi turun dari 6 ke 3. Bagian saya mencakup tata letak, meja, kursi, dan manekin kondisi eksisting, serta bab pendahuluan dan perapian laporan. Di Ergoclub, saya menyelesaikan studi kasus K3 dengan metode HAZOP dan meraih juara 1 di Shift 3.",
+      en: "Learned to measure workload and the physical work environment, then redesigned an assembly workstation in CATIA with my group, lowering the simulated RULA score from 6 to 3. My part covered the layout, table, chair, and manikin for the existing condition, plus the introduction chapter and report editing. At Ergoclub, I solved a safety case study using HAZOP and won first place in Shift 3."
+    },
     foto: "highlight/highlight-4.jpg"
-  },
-  {
-    judul: { id: "Kepanitiaan", en: "Event Committees" },
-    peran: { id: "", en: "" },
-    waktu: { id: "", en: "" },
-    ket:   { id: "", en: "" },
-    foto: "highlight/highlight-5.jpg"
-  },
-  {
-    judul: { id: "Kegiatan Lainnya", en: "Other Activities" },
-    peran: { id: "", en: "" },
-    waktu: { id: "", en: "" },
-    ket:   { id: "", en: "" },
-    foto: "highlight/highlight-6.jpg"
   }
 ];
